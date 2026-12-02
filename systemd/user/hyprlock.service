@@ -1,0 +1,11 @@
+[Unit]
+Description=Start Hyprlock at login
+After=graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/hyprlock
+Restart=always
+
+[Install]
+WantedBy=default.target

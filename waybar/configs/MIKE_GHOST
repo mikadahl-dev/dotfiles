@@ -1,0 +1,43 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+
+// ### DEFAULT Laptop  - Top ### //
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  "$HOME/.config/waybar/ModulesGroups",
+  "$HOME/.config/waybar/UserModules",
+  ],
+"layer": "top",
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"position": "top",
+"spacing": 3,
+"fixed-center": true,
+"ipc": true,
+"margin-top": 8,
+"margin-left": 8,
+"margin-right": 8,
+
+"modules-left": [
+	"image#overview",
+	"niri/workspaces#rw",
+  	"custom/separator#dot-line",
+	"niri/window",
+  ],
+
+"niri/workspaces#rw": {
+	"format": "{index:02}"
+},
+
+"modules-center": [
+	"idle_inhibitor",
+	],
+
+"modules-right": [
+    "group/laptop",
+    "clock",
+],
+}

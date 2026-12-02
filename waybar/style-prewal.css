@@ -1,0 +1,180 @@
+/* Waybar — Nocturne theme
+   Ported from the Nocturne design-system tokens (dark blue-grey ground,
+   Inter, 8px radii, single accent used as a line/glow, outlined actions).
+   GTK-CSS has no var()/color-mix(), so tokens are inlined as @define-color. */
+
+@define-color bg           #161826;
+@define-color surface      #232532;
+@define-color surface-alt  #1c1e2b;
+@define-color text         #e9e9ed;
+@define-color text-muted   #e9e9ed;
+@define-color accent       #9184d9;
+@define-color accent-soft  #423a6a; /* accent-800: tint fill */
+@define-color accent-text  #d2cefd; /* accent-300: readable accent on dark */
+@define-color border       #3f424d; /* neutral-800 */
+@define-color divider      alpha(#e9e9ed, 0.16);
+
+* {
+  font-family: "Inter", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+/* every group / module pill shares this surface treatment */
+#app_drawer,
+#laptop,
+#cpu,
+#memory,
+#network,
+#disk,
+#temperature,
+#workspaces,
+#window,
+#idle_inhibitor,
+#custom-overview,
+#clock {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: 8px;
+  margin: 0 2px;
+  padding: 0 10px;
+}
+
+/* — separators — */
+#custom-separator {
+  color: @text-muted;
+  min-width: 0;
+  padding: 0;
+  margin: 0 2px;
+}
+#custom-separator.blank {
+  background: transparent;
+  border: none;
+  min-width: 3px;
+  padding: 0;
+}
+#custom-separator.dot-line {
+  background: transparent;
+  border: none;
+  color: alpha(@text, 0.35);
+  font-size: 11px;
+}
+
+/* — app drawer — */
+#app_drawer {
+  padding: 0 12px;
+  color: @accent-text;
+}
+#app_drawer:hover {
+  background: alpha(@accent, 0.12);
+  border-color: @accent;
+}
+
+/* — workspaces (niri) — */
+#workspaces {
+  padding: 0 6px;
+}
+#workspaces button {
+  all: unset;
+  min-width: 18px;
+  margin: 4px 3px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: @text-muted;
+}
+#workspaces button:hover {
+  background: alpha(@accent, 0.10);
+  color: @text;
+}
+#workspaces button.active {
+  color: @accent-text;
+  background: alpha(@accent, 0.14);
+  border: 1px solid @accent;
+}
+#workspaces button.urgent {
+  color: @accent-text;
+  border: 1px solid @accent;
+}
+
+/* — active window title — */
+#window {
+  color: @text-muted;
+  padding: 0 12px;
+}
+window#waybar #window,
+#window label {
+  color: @text-muted;
+}
+
+/* — center: idle inhibitor + overview — */
+#idle_inhibitor {
+  color: @text-muted;
+}
+#idle_inhibitor.activated {
+  color: @accent-text;
+  border-color: @accent;
+}
+#custom-overview {
+  color: @text-muted;
+}
+#custom-overview:hover {
+  color: @accent-text;
+  background: alpha(@accent, 0.10);
+  border-color: @accent;
+}
+
+/* — right: laptop group (battery/network/audio etc.) — */
+#laptop {
+  padding: 0 6px;
+}
+#laptop > widget {
+  padding: 0 6px;
+  color: @text-muted;
+}
+#laptop > widget:hover {
+  color: @text;
+}
+
+/* generic module fallbacks — anything included via Modules/ModulesCustom
+   that isn't covered explicitly above still gets themed */
+#battery, #network, #pulseaudio, #cpu, #memory, #tray, #bluetooth {
+  color: @text-muted;
+  padding: 0 6px;
+}
+#battery.warning, #battery.critical {
+  color: @accent-text;
+}
+
+/* — clock — */
+#clock {
+  color: @accent-text;
+  font-weight: 500;
+  padding: 0 12px;
+}
+
+/* tray icons */
+#tray menu {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: 8px;
+  color: @text;
+}
+#tray menu menuitem:hover {
+  background: alpha(@accent, 0.12);
+}
+
+tooltip {
+  background: @surface-alt;
+  border: 1px solid @border;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+tooltip label {
+  color: @text;
+}

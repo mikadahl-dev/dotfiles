@@ -1,0 +1,100 @@
+{
+    "layer": "top",
+    "position": "top",
+
+    "height": 32,
+    "margin-top": 10,
+
+    "margin-left": 16,
+    "margin-right": 16,
+
+    "spacing": 0,
+
+    "modules-left": [
+        "group/ubuntu-tray",
+		"niri/workspaces#rw",
+        "niri/window",
+    ],
+
+    "modules-center": [
+        "clock",
+    ],
+
+    "modules-right": [
+		"cpu",
+        "temperature",
+        "memory",
+        "network",
+        "battery",
+    ],
+
+    "cpu": {
+        "format": "CPU {usage}%"
+    },
+
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "format": "{temperatureC}°C"
+    },
+
+    "memory": {
+        "format": "MEM {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+    },
+
+    "network": {
+        "interval": 2,
+        "format-wifi": "NET ↑{bandwidthUpBits} ↓{bandwidthDownBits}",
+        "format-ethernet": "NET ↑{bandwidthUpBits} ↓{bandwidthDownBits}",
+        "format-linked": "NET OFF",
+        "format-disconnected": "NET OFF",
+        "format-disabled": "NET OFF"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}"
+    },
+
+	"niri/workspaces#rw": {
+	"format": "{index:02}"
+	},
+    // Ubuntu-Logo: Klick klappt den Tray auf (Color Picker, Energiesparmodus)
+    "group/ubuntu-tray": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true,
+            "click-to-reveal": true,
+            "children-class": "ubuntu-tray-item"
+        },
+        "modules": [
+            "custom/ubuntu",
+            "custom/colorpicker",
+            "custom/powersave"
+        ]
+    },
+    "custom/ubuntu": {
+        "format": "\uf31b",
+        "tooltip-format": "Tools"
+    },
+    "custom/colorpicker": {
+        "format": "󰒅",
+        "tooltip-format": "Color Picker",
+        "on-click": "~/.config/waybar/scripts/colorpicker.sh"
+    },
+    "custom/powersave": {
+        "exec": "~/.config/waybar/scripts/powersave.sh status",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 8,
+        "on-click": "~/.config/waybar/scripts/powersave.sh toggle"
+    },
+
+    "battery":{
+        "states": {
+            "critical": 9
+        },
+        "format": "BAT {capacity}%"
+    },
+}

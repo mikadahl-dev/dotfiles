@@ -1,0 +1,25 @@
+// Tastenkombinationen der Systemzentrale.
+//
+// Einbinden mit einer Zeile am Anfang von ~/.config/niri/config.kdl:
+//
+//     include "systemzentrale-binds.kdl"
+//
+binds {
+    // Haupt-Quickbind: derselbe Griff oeffnet und schliesst das Overlay.
+    Mod+Shift+S hotkey-overlay-title="Systemzentrale" {
+        spawn "systemzentrale" "toggle";
+    }
+
+    // Direkt in einen Bereich springen.
+    Mod+Shift+N hotkey-overlay-title="Systemzentrale: Netzwerk" {
+        spawn "systemzentrale" "section" "network";
+    }
+
+    Mod+Shift+B hotkey-overlay-title="Systemzentrale: Energie" {
+        spawn "systemzentrale" "section" "power";
+    }
+
+    Mod+Shift+W hotkey-overlay-title="Systemzentrale: Umgebung" {
+        spawn "systemzentrale" "section" "environment";
+    }
+}

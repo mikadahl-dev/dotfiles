@@ -1,0 +1,33 @@
+[Unit]
+Description=Niri-Systemzentrale (Quickshell-Overlay)
+Documentation=file:%h/.local/share/niri-systemzentrale/README.md
+# Erst starten, wenn eine Wayland-Sitzung existiert - sonst findet
+# Quickshell kein Layer-Shell-Protokoll.
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=simple
+# Quickshell laedt die Konfiguration unter
+# $XDG_CONFIG_HOME/quickshell/systemzentrale/shell.qml
+# Der Wrapper sucht "qs" in den ueblichen Pfaden (apt, /usr/local, Nix).
+ExecStart=%h/.local/bin/systemzentrale run
+ExecReload=%h/.local/bin/systemzentrale reload
+
+Restart=on-failure
+RestartSec=3
+
+# Das Python-Backend ist ein Kindprozess der Shell und wird mit ihr beendet.
+KillMode=mixed
+TimeoutStopSec=10
+
+# Der Dienst braucht keinerlei erhoehte Rechte: alle Messwerte kommen aus
+# /proc und /sys, alle Kommandos laufen als normaler Benutzer.
+NoNewPrivileges=true
+
+Environment=QT_QPA_PLATFORM=wayland
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

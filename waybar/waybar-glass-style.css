@@ -1,0 +1,225 @@
+/* Waybar — Glass Pill theme · Pywal edition
+   Farben kommen live aus ~/.cache/wal/colors-waybar.css (pywal).
+   Hinweis: echter Hintergrund-Blur (wie im Mockup) kommt vom Compositor,
+   nicht von GTK-CSS — niri hat aktuell kein Layer-Shell-Blur. Diese Datei
+   simuliert den Glass-Look über Transparenz + Verläufe + Glow-Shadows.
+   Mit Hyprland/Sway (blur-Layer-Rules auf die waybar-Surface) wirkt's echt verglast. */
+
+@import "../../.cache/wal/colors-waybar.css";
+
+@define-color bg           @background;
+@define-color surface      alpha(@background, 0.55);
+@define-color surface-alt  alpha(@color0, 0.6);
+@define-color text         @foreground;
+@define-color text-muted   alpha(@foreground, 0.65);
+@define-color accent       @color5;               /* Magenta/Violet-Kanal für Glass-Glow */
+@define-color accent-soft  alpha(@color5, 0.22);
+@define-color accent-text  @color13;
+@define-color border       alpha(@foreground, 0.22);
+@define-color divider      alpha(@foreground, 0.14);
+@define-color red          @color1;
+
+* {
+font-family: "Inter", "Space Grotesk", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
+font-weight: 500;
+font-size: 13px;
+min-height: 0;
+}
+
+window#waybar {
+background: transparent;
+color: @text;
+}
+
+/* every group / module pill: frosted glass surface */
+#app_drawer,
+#laptop,
+#cpu,
+#memory,
+#network,
+#disk,
+#temperature,
+#workspaces,
+#window,
+#idle_inhibitor,
+#custom-overview,
+#clock {
+background: linear-gradient(160deg, alpha(@foreground, 0.10), @surface);
+border: 1px solid @border;
+border-radius: 999px;
+margin: 0 3px;
+padding: 0 12px;
+box-shadow:
+  inset 0 1px 0 alpha(#ffffff, 0.14),
+  0 6px 18px alpha(#000000, 0.28);
+}
+
+/* — separators — */
+#custom-separator {
+color: @text-muted;
+min-width: 0;
+padding: 0;
+margin: 0 2px;
+}
+#custom-separator.blank {
+background: transparent;
+border: none;
+min-width: 4px;
+padding: 0;
+}
+#custom-separator.dot-line {
+background: transparent;
+border: none;
+color: alpha(@text, 0.3);
+font-size: 11px;
+}
+
+/* — app drawer: kreisförmiges Glas-Icon — */
+#app_drawer {
+    min-width: 38px;
+    min-height: 38px;
+    color: @accent-text;
+    padding: 0;
+    margin: 0 5px;
+    background: linear-gradient(160deg, alpha(@accent, 0.35), @surface);
+    border: 1px solid alpha(@accent, 0.45);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 alpha(#ffffff, 0.18), 0 0 14px @accent-soft;
+}
+#app_drawer label {
+    padding: 0 0 0 4px;
+    margin: 0;
+}
+#app_drawer:hover {
+    background: linear-gradient(160deg, alpha(@accent, 0.5), @surface);
+    border-color: @accent;
+}
+
+/* — workspaces (niri) — */
+#workspaces {
+padding: 0 8px;
+}
+#workspaces button {
+all: unset;
+min-width: 18px;
+margin: 5px 3px;
+padding: 3px 8px;
+border-radius: 999px;
+color: @text-muted;
+}
+#workspaces button:hover {
+background: alpha(@accent, 0.14);
+color: @text;
+}
+#workspaces button.active {
+color: @accent-text;
+background: linear-gradient(160deg, alpha(@accent, 0.4), alpha(@accent, 0.14));
+border: 1px solid alpha(@accent, 0.5);
+box-shadow: 0 0 10px @accent-soft;
+}
+#workspaces button.urgent {
+color: @color9;
+border: 1px solid @color1;
+}
+
+/* — active window title — */
+#window {
+color: @text-muted;
+padding: 0 14px;
+}
+window#waybar #window,
+#window label {
+color: @text-muted;
+}
+
+/* — center: idle inhibitor + overview — */
+#idle_inhibitor {
+color: @text-muted;
+}
+#idle_inhibitor.activated {
+color: @accent-text;
+border-color: @accent;
+box-shadow: 0 0 10px @accent-soft;
+}
+#custom-overview {
+color: @text-muted;
+font-weight: 600;
+}
+#custom-overview:hover {
+color: @accent-text;
+background: linear-gradient(160deg, alpha(@accent, 0.3), @surface);
+border-color: alpha(@accent, 0.5);
+box-shadow: 0 0 12px @accent-soft;
+}
+
+/* — right: laptop group — */
+#laptop {
+padding: 0 8px;
+}
+#laptop > widget {
+padding: 0 8px;
+color: @text-muted;
+}
+#laptop > widget:hover {
+color: @text;
+}
+
+/* — grouped system readout (network/cpu/memory/temperature/disk as one block) —
+   Config: die fünf Einträge in "modules-right" ersetzen durch "group/system":
+     "group/system": { "orientation": "horizontal",
+       "modules": ["network","cpu","memory","temperature","disk"] } */
+#system {
+padding: 0 8px;
+}
+#system > widget {
+padding: 0 10px;
+color: @text-muted;
+border-right: 1px solid @divider;
+}
+#system > widget:last-child {
+border-right: none;
+}
+
+/* generic module fallbacks */
+#battery, #network, #pulseaudio, #cpu, #memory, #tray, #bluetooth {
+color: @text-muted;
+padding: 0 8px;
+}
+#battery.warning {
+color: @color3;
+}
+#battery.critical {
+color: @color1;
+}
+
+/* — clock — */
+#clock {
+color: @accent-text;
+font-weight: 700;
+padding: 0 16px;
+background: linear-gradient(160deg, alpha(@accent, 0.3), @surface);
+border: 1px solid alpha(@accent, 0.4);
+box-shadow: inset 0 1px 0 alpha(#ffffff, 0.16), 0 0 14px @accent-soft;
+}
+
+/* tray icons */
+#tray menu {
+background: @surface-alt;
+border: 1px solid @border;
+border-radius: 12px;
+color: @text;
+}
+#tray menu menuitem:hover {
+background: alpha(@accent, 0.16);
+}
+
+tooltip {
+background: linear-gradient(160deg, alpha(@foreground, 0.10), @surface-alt);
+border: 1px solid @border;
+border-radius: 12px;
+padding: 7px 12px;
+box-shadow: 0 6px 20px alpha(#000000, 0.35);
+}
+tooltip label {
+color: @text;
+}

@@ -1,0 +1,121 @@
+;; Systemzentrale — ein einziges, zentriertes Panel (Super+P).
+;; Kein Zonen-Wechsel mehr: alles ist auf einen Blick sichtbar.
+;; Energie: Taste 1–4 (oder Klick) wählt an, dieselbe Taste/derselbe Klick
+;; ein zweites Mal führt aus. Esc nimmt die Auswahl zurück bzw. schließt.
+
+(defwidget menu-stage []
+  (centerbox :class "stage" :orientation "v"
+    (box)
+    (centerbox :orientation "h"
+      (box)
+      (hud-panel)
+      (box))
+    (box)))
+
+(defwidget hud-panel []
+  (box :class "panel" :orientation "v" :space-evenly false
+
+    ;; ── Kopfzeile ───────────────────────────────────────────────
+    (box :class "panel-head" :orientation "h" :space-evenly false
+      (box :orientation "v" :space-evenly false :hexpand true
+        (label :class "head-title" :text "SYSTEMZENTRALE" :halign "start")
+        (label :class "head-sub" :text "Laufzeit ${uptime_str}" :halign "start"))
+      (box :orientation "v" :space-evenly false :halign "end"
+        (label :class "head-clock" :text clock_str :halign "end")
+        (label :class "head-sub" :text date_str :halign "end")))
+
+    ;; ── Raster: System | Netzwerk  /  Audio & Anzeige | Wetter ──
+    (box :class "grid" :orientation "h" :space-evenly true
+      (box :class "col" :orientation "v" :space-evenly false
+        (card :title "SYSTEM"
+          (meter :name "CPU"
+                 :value cpu_usage
+                 :text {temp_str == "n/a" ? "${cpu_usage} %" : "${cpu_usage} %  ·  ${temp_str} °C"})
+          (meter :name "Arbeitsspeicher" :value ram_percent :text ram_text)
+          (meter :name "Festplatte /" :value disk_percent :text disk_text))
+        (card :title "AUDIO & ANZEIGE"
+          (slider :name "Lautstärke"
+                  :value volume
+                  :cmd "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%")
+          (slider :name "Helligkeit"
+                  :value brightness
+                  :cmd "brightnessctl -q set {}%")))
+
+      (box :class "col" :orientation "v" :space-evenly false
+        (card :title "NETZWERK"
+          (box :class "net-line" :orientation "h" :space-evenly false
+            (box :class "led ${connection_str == 'Offline' ? 'led-off' : ''}" :valign "center")
+            (label :class "net-name"
+                   :text connection_str
+                   :halign "start"
+                   :limit-width 30
+                   :truncate true))
+          (label :class "net-speed" :text net_speed :halign "start")
+          (box :class "toggle-row" :orientation "h" :space-evenly true
+            (toggle :name "WLAN"
+                    :on {wifi_on == "enabled"}
+                    :cmd "${EWW_CONFIG_DIR}/scripts/hud.sh toggle wifi")
+            (toggle :name "Bluetooth"
+                    :on {bt_on == "on"}
+                    :cmd "${EWW_CONFIG_DIR}/scripts/hud.sh toggle bt")
+            (toggle :name "Nicht stören"
+                    :on {dnd_on == "true"}
+                    :cmd "${EWW_CONFIG_DIR}/scripts/hud.sh toggle dnd")))
+        (card :title "WETTER"
+          (box :orientation "h" :space-evenly false
+            (label :class "weather-temp" :text weather_temp :valign "center")
+            (box :class "weather-meta" :orientation "v" :space-evenly false :valign "center"
+              (label :class "weather-cond" :text weather_condition :halign "start" :limit-width 24 :truncate true)
+              (label :class "weather-loc" :text weather_location :halign "start" :limit-width 24 :truncate true))))))
+
+    ;; ── Energie ─────────────────────────────────────────────────
+    (box :class "card power-card" :orientation "v" :space-evenly false
+      (label :class "card-title" :text "ENERGIE" :halign "start")
+      (box :class "power-row" :orientation "h" :space-evenly true
+        (power-btn :key "1" :action "lock"     :text "Sperren")
+        (power-btn :key "2" :action "suspend"  :text "Standby")
+        (power-btn :key "3" :action "reboot"   :text "Neustart"    :danger "danger-soft")
+        (power-btn :key "4" :action "poweroff" :text "Ausschalten" :danger "danger"))
+      (label :class "power-hint ${power_sel == '' ? '' : 'armed'}"
+             :halign "center"
+             :text {power_sel == ""
+                    ? "Taste 1–4 wählt aus  ·  dieselbe Taste erneut führt aus  ·  Esc schließt"
+                    : "Bestätigen: Taste ${power_sel == 'lock' ? '1' : power_sel == 'suspend' ? '2' : power_sel == 'reboot' ? '3' : '4'} erneut drücken  ·  Esc bricht ab"}))))
+
+;; ── Bausteine ───────────────────────────────────────────────────
+
+(defwidget card [title]
+  (box :class "card" :orientation "v" :space-evenly false
+    (label :class "card-title" :text title :halign "start")
+    (children)))
+
+(defwidget meter [name value text]
+  (box :class "meter" :orientation "v" :space-evenly false
+    (box :orientation "h" :space-evenly false
+      (label :class "meter-name" :text name :halign "start" :hexpand true)
+      (label :class "meter-value" :text text :halign "end"))
+    (progress :class "bar ${value >= 85 ? 'bar-hot' : ''}" :value value :hexpand true)))
+
+(defwidget slider [name value cmd]
+  (box :class "slider" :orientation "v" :space-evenly false
+    (box :orientation "h" :space-evenly false
+      (label :class "meter-name" :text name :halign "start" :hexpand true)
+      (label :class "meter-value" :text "${value} %" :halign "end"))
+    (scale :value value :min 0 :max 100 :draw-value false :onchange cmd)))
+
+(defwidget toggle [name on cmd]
+  (button :class "toggle ${on ? 'toggle-on' : ''}" :onclick cmd
+    (box :orientation "v" :space-evenly false
+      (label :class "toggle-name" :text name)
+      (label :class "toggle-state" :text {on ? "AN" : "AUS"}))))
+
+(defwidget power-btn [key action text ?danger]
+  (button :class "power-btn ${danger ?: ''} ${power_sel == action ? 'armed' : ''}"
+          :onclick "${EWW_CONFIG_DIR}/scripts/power.sh ${action}"
+    (box :orientation "h" :space-evenly false
+      (label :class "power-key" :text key :valign "center")
+      (box :orientation "v" :space-evenly false :valign "center"
+        (label :class "power-text" :text text :halign "start")
+        (label :class "power-sub"
+               :text {power_sel == action ? "erneut ${key} = ausführen" : "Taste ${key}"}
+               :halign "start")))))

@@ -1,0 +1,78 @@
+# Dotfiles-Repo in ~/.config – Positivliste.
+# Grundsatz: ALLES ist ignoriert, nur ausdrücklich freigegebene Pfade kommen ins Repo.
+# Neue Programme also bewusst unten mit "!ordner/" freischalten.
+
+# 1) Alles ausschließen
+/*
+
+# 2) Freigaben
+!/.gitignore
+
+!/niri/
+!/waybar/
+!/kitty/
+!/fuzzel/
+!/rofi/
+!/eww/
+!/swaync/
+!/quickshell/
+!/wallust/
+
+# hypr: nur hyprlock/hypridle (Hyprland selbst wird unter Niri nicht genutzt)
+!/hypr/
+/hypr/*
+!/hypr/hyprlock.conf
+!/hypr/hypridle.conf
+
+# eigener User-Dienst, sonst nichts aus systemd
+!/systemd/
+/systemd/*
+!/systemd/user/
+/systemd/user/*
+!/systemd/user/niri-systemzentrale.service
+!/systemd/user/hyprlock.service
+
+# 3) Innerhalb der freigegebenen Ordner wieder ausschließen
+
+# Backups, kaputte und alte Stände
+*.bak
+*.bak-*
+*.backup
+*.broken
+*.broken-*
+*.before-*
+*.save
+*.save.*
+*.symlink-bak-*
+*.orig
+*~
+backup-*/
+*/backup-*/
+*backup/
+
+# Laufzeit-/generierte Dateien
+/niri/hud-binds.kdl
+/rofi/.current_wallpaper
+
+# Private Notizen (enthalten interne IPs/Zugangsnotizen)
+todo.txt
+todo.txt.*
+/waybar/todo*
+
+# Editor-Artefakte
+.vscode/
+.idea/
+*.swp
+
+# kitty: nur das tatsächlich eingebundene Theme statt aller 171
+/kitty/kitty-themes/*
+!/kitty/kitty-themes/3024_Night.conf
+
+# Sicherheitsnetz: Geheimnisse nie committen
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+*.kdbx

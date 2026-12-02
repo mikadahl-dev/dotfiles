@@ -1,0 +1,213 @@
+/* Waybar — Nocturne theme · Pywal edition
+   Farben kommen live aus ~/.cache/wal/colors-waybar.css
+   (wird von pywal bei jedem `wal -i` neu generiert).
+   Danach reicht ein Waybar-Reload (z. B. killall -SIGUSR2 waybar). */
+
+/* Pfad relativ zu ~/.config/waybar/style.css — bei Bedarf absolut setzen:
+   @import "/home/DEIN_USER/.cache/wal/colors-waybar.css"; */
+@import "../../.cache/wal/colors-waybar.css";
+
+/* ── Token-Mapping: Nocturne → Pywal ─────────────────────────────
+   bg          → @background   (color0, Terminal-Hintergrund)
+   surface     → color0 leicht aufgehellt via alpha-Overlay geht in
+                 GTK-CSS nicht per color-mix, daher: @background als
+                 Fläche + Border übernimmt die Abgrenzung
+   text        → @foreground
+   text-muted  → foreground gedimmt (alpha)
+   accent      → @color4  (Blau — bei Bedarf auf @color1/2/5 tauschen)
+   accent-text → @color12 (helle Variante von color4)
+   border      → @color8  (helles Schwarz / gedimmt)                */
+
+@define-color bg           @background;
+@define-color surface      @background;
+@define-color surface-alt  @color0;
+@define-color text         @foreground;
+@define-color text-muted   alpha(@foreground, 0.72);
+@define-color accent       @color4;
+@define-color accent-soft  alpha(@color4, 0.25);  /* Tint-Fill */
+@define-color accent-text  @color12;              /* helles Accent auf dunkel */
+@define-color border       @color8;
+@define-color divider      alpha(@foreground, 0.16);
+@define-color red          @color1;
+
+* {
+font-family: "Inter", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
+font-weight: 500;
+font-size: 13px;
+min-height: 0;
+}
+
+window#waybar {
+background: transparent;
+color: @text;
+}
+
+/* every group / module pill shares this surface treatment */
+#app_drawer,
+#laptop,
+#cpu,
+#memory,
+#network,
+#disk,
+#temperature,
+#workspaces,
+#window,
+#idle_inhibitor,
+#custom-overview,
+#clock {
+background: @surface;
+border: 1px solid @border;
+border-radius: 8px;
+margin: 0 2px;
+padding: 0 10px;
+}
+
+/* — separators — */
+#custom-separator {
+color: @text-muted;
+min-width: 0;
+padding: 0;
+margin: 0 2px;
+}
+#custom-separator.blank {
+background: transparent;
+border: none;
+min-width: 3px;
+padding: 0;
+}
+#custom-separator.dot-line {
+background: transparent;
+border: none;
+color: alpha(@text, 0.35);
+font-size: 11px;
+}
+
+/* — app drawer: kreisförmig — */
+#app_drawer {
+    min-width: 38px;
+    min-height: 38px;
+    color: @red;
+
+    padding: 0;
+    margin: 0 4px;
+
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 999px;
+}
+
+#app_drawer label {
+    padding: 0 0 0 4px;
+    margin: 0;
+}
+
+#app_drawer:hover {
+    background: alpha(@accent, 0.12);
+    border-color: @accent;
+}
+
+/* — workspaces (niri) — */
+#workspaces {
+padding: 0 6px;
+}
+#workspaces button {
+all: unset;
+min-width: 18px;
+margin: 4px 3px;
+padding: 2px 6px;
+border-radius: 6px;
+color: @text-muted;
+}
+#workspaces button:hover {
+background: alpha(@accent, 0.10);
+color: @text;
+}
+#workspaces button.active {
+color: @accent-text;
+background: alpha(@accent, 0.14);
+border: 1px solid @accent;
+}
+#workspaces button.urgent {
+color: @color9; /* helles Rot aus pywal für „urgent" */
+border: 1px solid @color1;
+}
+
+/* — active window title — */
+#window {
+color: @text-muted;
+padding: 0 12px;
+}
+window#waybar #window,
+#window label {
+color: @text-muted;
+}
+
+/* — center: idle inhibitor + overview — */
+#idle_inhibitor {
+color: @text-muted;
+}
+#idle_inhibitor.activated {
+color: @accent-text;
+border-color: @accent;
+}
+#custom-overview {
+color: @text-muted;
+}
+#custom-overview:hover {
+color: @accent-text;
+background: alpha(@accent, 0.10);
+border-color: @accent;
+}
+
+/* — right: laptop group (battery/network/audio etc.) — */
+#laptop {
+padding: 0 6px;
+}
+#laptop > widget {
+padding: 0 6px;
+color: @text-muted;
+}
+#laptop > widget:hover {
+color: @text;
+}
+
+/* generic module fallbacks — anything included via Modules/ModulesCustom
+   that isn't covered explicitly above still gets themed */
+#battery, #network, #pulseaudio, #cpu, #memory, #tray, #bluetooth {
+color: @text-muted;
+padding: 0 6px;
+}
+#battery.warning {
+color: @color3;  /* Gelb: Warnung */
+}
+#battery.critical {
+color: @color1;  /* Rot: kritisch */
+}
+
+/* — clock — */
+#clock {
+color: @accent-text;
+font-weight: 500;
+padding: 0 12px;
+}
+
+/* tray icons */
+#tray menu {
+background: @surface;
+border: 1px solid @border;
+border-radius: 8px;
+color: @text;
+}
+#tray menu menuitem:hover {
+background: alpha(@accent, 0.12);
+}
+
+tooltip {
+background: @surface-alt;
+border: 1px solid @border;
+border-radius: 8px;
+padding: 6px 10px;
+}
+tooltip label {
+color: @text;
+}

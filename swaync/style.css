@@ -1,0 +1,269 @@
+/* ============================================================
+   SwayNC — Minimalist redesign
+   Flat dark · crisp 6px corners · darker-red accent
+   Drop in at ~/.config/swaync/style.css
+   ============================================================ */
+
+@define-color bg          #0f0f11;  /* popup / widget base   */
+@define-color surface     #161618;  /* raised widget surface */
+@define-color inset       #26262b;  /* tracks / inset fills  */
+@define-color border      #2a2a2f;  /* hairline borders      */
+@define-color text        #e9e9ec;  /* primary text          */
+@define-color text-muted  #8a8a92;  /* secondary text        */
+@define-color accent      #c23a31;  /* darker red            */
+@define-color accent-hi   #d4453b;  /* hover red             */
+
+* {
+    font-family: "JetBrains Mono Nerd Font";
+    font-weight: 500;
+    text-shadow: none;
+}
+
+/* ---------- shell ---------- */
+.control-center {
+    background: @bg;
+    border: 1px solid @border;
+    color: @text;
+    border-radius: 8px;
+}
+
+.control-center-list { background: transparent; }
+.control-center-list-placeholder { opacity: 0.4; }
+
+.floating-notifications { background: transparent; }
+.blank-window { background: alpha(black, 0.15); }
+
+/* ---------- notifications ---------- */
+.notification-row { outline: none; margin: 0; }
+
+.notification { border-radius: 6px; }
+
+.notification-content {
+    background: @surface;
+    padding: 11px 12px;
+    border-radius: 6px;
+    border: 1px solid #232327;
+    margin: 0;
+}
+
+.control-center .notification-row:focus,
+.control-center .notification-row:hover {
+    opacity: 1;
+}
+.control-center .notification-row:hover .notification-content {
+    border-color: #2f2f35;
+}
+
+.notification-default-action {
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+}
+.notification-default-action:not(:only-child) {
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.close-button {
+    background: transparent;
+    color: @text-muted;
+    text-shadow: none;
+    padding: 0;
+    margin: 6px 6px 0 0;
+    border: none;
+    border-radius: 5px;
+}
+.close-button:hover {
+    background: transparent;
+    color: @accent;
+    box-shadow: none;
+    transition: color .15s ease-in-out;
+    border: none;
+}
+
+.notification-action {
+    border: 1px solid #232327;
+    border-top: none;
+    border-radius: 6px;
+    background: @surface;
+    color: @text;
+}
+.notification-default-action:hover,
+.notification-action:hover {
+    color: @text;
+    background: @inset;
+}
+.notification-action:first-child { border-bottom-left-radius: 6px; }
+.notification-action:last-child  { border-bottom-right-radius: 6px; }
+
+/* ---------- inline reply ---------- */
+.inline-reply { margin-top: 8px; }
+.inline-reply-entry {
+    background: @bg;
+    color: @text;
+    caret-color: @text;
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+.inline-reply-button {
+    font-size: 0.65rem;
+    margin-left: 4px;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 6px;
+    color: @text;
+}
+.inline-reply-button:disabled {
+    background: initial;
+    color: @text-muted;
+    border: 1px solid transparent;
+}
+.inline-reply-button:hover { background: @inset; }
+
+/* ---------- text ---------- */
+.summary { font-size: 0.92rem; font-weight: 700; background: transparent; color: @text; }
+.body    { font-size: 0.85rem; font-weight: 400; background: transparent; color: #9a9aa2; }
+.time    { font-size: 0.7rem;  font-weight: 400; background: transparent; color: #6f6f77; margin-right: 14px; }
+
+.body-image { margin-top: 6px; border-radius: 5px; }
+
+/* ---------- title bar / clear ---------- */
+.widget-title {
+    color: @text;
+    background: transparent;
+    padding: 4px 8px 2px;
+    margin: 6px 4px 2px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+.widget-title > button {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: @text-muted;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid @border;
+    padding: 4px 10px;
+}
+.widget-title > button:hover {
+    background: transparent;
+    border-color: @accent;
+    color: @text;
+}
+
+/* ---------- do not disturb ---------- */
+.widget-dnd {
+    background: @surface;
+    border: 1px solid #232327;
+    padding: 11px 12px;
+    margin: 4px 4px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: @text;
+}
+.widget-dnd > switch {
+    border-radius: 11px;
+    border: 1px solid #34343a;
+    background: @inset;
+}
+.widget-dnd > switch:checked {
+    background: @accent;
+    border: 1px solid @accent;
+}
+.widget-dnd > switch slider,
+.widget-dnd > switch:checked slider {
+    background: @text;
+    border-radius: 50%;
+}
+
+/* ---------- labels ---------- */
+.widget-label { margin: 4px; }
+.widget-label > label { font-size: 0.85rem; color: @text; }
+
+/* ---------- media player (mpris) ---------- */
+.widget-mpris {
+    color: @text;
+    background: @surface;
+    border: 1px solid #232327;
+    padding: 6px;
+    margin: 4px 4px;
+    border-radius: 6px;
+}
+.widget-mpris > box > button { border-radius: 6px; }
+.widget-mpris > box > button:hover { background: @inset; }
+.widget-mpris-player { padding: 6px 8px; margin: 4px; }
+.widget-mpris-title    { font-weight: 700; font-size: 0.85rem; }
+.widget-mpris-subtitle { font-weight: 400; font-size: 0.7rem; color: @text-muted; }
+
+/* ---------- quick toggle grid ---------- */
+.widget-buttons-grid {
+    font-size: large;
+    color: @text;
+    padding: 9px;
+    margin: 4px 4px;
+    border-radius: 6px;
+    background: @surface;
+    border: 1px solid #232327;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    margin: 3px;
+    background: @bg;
+    border: 1px solid @inset;
+    border-radius: 6px;
+    color: @text;
+    padding: 8px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @bg;
+    border-color: #3a3a40;
+    color: @text;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:checked {
+    background: @accent;
+    border-color: @accent;
+    color: @text;
+}
+
+.widget-menubar > box > .menu-button-bar > button { border: none; background: transparent; }
+.topbar-buttons > button { border: none; background: transparent; }
+
+/* ---------- volume / backlight ---------- */
+.widget-volume {
+    background: @surface;
+    border: 1px solid #232327;
+    padding: 10px 12px;
+    margin: 4px 4px;
+    border-radius: 6px;
+    font-size: large;
+    color: @text;
+}
+.widget-volume > box > button { background: @inset; border: none; border-radius: 5px; }
+
+.per-app-volume {
+    background-color: @bg;
+    padding: 6px 8px 8px;
+    margin: 0 8px 8px;
+    border-radius: 6px;
+    color: @text;
+}
+
+.widget-backlight {
+    background: @surface;
+    border: 1px solid #232327;
+    padding: 10px 12px;
+    margin: 4px 4px;
+    border-radius: 6px;
+    font-size: large;
+    color: @text;
+}
+
+/* gtk scale trough fills (sliders) */
+trough { background: @inset; border-radius: 3px; min-height: 6px; }
+trough highlight,
+highlight { background: @accent; border-radius: 3px; }
+slider { background: @text; border-radius: 50%; min-width: 12px; min-height: 12px; }
+
+/* ---------- battery states ---------- */
+.low      { background: @text;   padding: 0; border-radius: 6px; }
+.normal   { background: @text;   padding: 0; border-radius: 6px; }
+.critical { background: @accent; padding: 0; border-radius: 6px; }

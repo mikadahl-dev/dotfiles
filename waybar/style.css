@@ -1,0 +1,240 @@
+/* ~/.config/waybar/style.css */
+
+/* ─────────────────────────────────────────────
+   WAYBAR
+   ───────────────────────────────────────────── */
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "FantasqueSansM Nerd Font Mono";
+    font-size: 15px;
+    font-weight: 500;
+}
+
+window#waybar {
+    background: transparent;
+    color: #dedbe2;
+    min-height: 32px;
+}
+
+
+/* ─────────────────────────────────────────────
+   WORKSPACES
+   01  02  03  04
+   ───────────────────────────────────────────── */
+
+#workspaces {
+    background: transparent;
+    margin: 0 28px 0 0;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 0;
+
+    background: transparent;
+
+    color: #625477;
+
+    font-weight: 600;
+
+    box-shadow: none;
+    text-shadow: none;
+
+    transition: color 120ms ease;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    color: #a977df;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: #7fe1ed;
+}
+
+#workspaces button.urgent {
+    color: #dc35ad;
+}
+
+
+/* ─────────────────────────────────────────────
+   CURRENT WINDOW
+   ~/section9/ghost.rs
+   ───────────────────────────────────────────── */
+
+#window {
+    color: #dedbe2;
+
+    padding: 0;
+    margin: 0 32px 0 0;
+
+    font-weight: 500;
+}
+
+
+/* ─────────────────────────────────────────────
+   CPU
+   ───────────────────────────────────────────── */
+
+#cpu {
+    color: #dc35ad;
+
+    padding: 0;
+    margin: 0 8px 0 0;
+}
+
+#temperature {
+    color: #dc35ad;
+
+    padding: 0;
+    margin: 0 20px 0 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   MEMORY
+   ───────────────────────────────────────────── */
+
+#memory {
+    color: #7fd5e5;
+
+    padding: 0;
+    margin: 0 20px 0 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   NETWORK
+   ───────────────────────────────────────────── */
+
+#network {
+    color: #78f1ae;
+
+    padding: 0;
+    margin: 0 20px 0 0;
+}
+
+
+/* Falls du weiterhin deine eigenen
+   network#netup / network#netdown Module benutzt */
+
+#network.netup,
+#network.netdown {
+    color: #78f1ae;
+
+    padding: 0;
+    margin: 0 4px;
+}
+
+
+/* ─────────────────────────────────────────────
+   CLOCK
+   ───────────────────────────────────────────── */
+
+#clock {
+    color: #dedbe2;
+    background: transparent;
+    border: none;
+    border-image: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 12;
+}
+
+
+/* ─────────────────────────────────────────────
+   OPTIONAL: BATTERY / AUDIO ETC.
+   falls später ergänzt
+   ───────────────────────────────────────────── */
+
+#battery,
+#pulseaudio {
+    background: transparent;
+    color: #B37FFF;
+    padding: 0 8px;
+}
+
+/* unter 10 % und nicht am Laden: rot blinken */
+@keyframes battery-flash {
+    to {
+        color: #0a0410;
+        background: #ff3355;
+    }
+}
+
+#battery.critical:not(.charging):not(.plugged) {
+    color: #ff3355;
+    border-radius: 4px;
+
+    animation-name: battery-flash;
+    animation-duration: 0.6s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* unter 10 % und am Laden: statisch grün leuchten (gleicher Stil, kein Blinken) */
+#battery.critical.charging,
+#battery.critical.plugged {
+    color: #0a0410;
+    background: #33ff88;
+    border-radius: 4px;
+    animation: none;
+}
+
+window#waybar > box {
+    background: #0a0410;
+    padding: 0 18px;
+
+    border-radius: 8px;
+}
+
+/* ─────────────────────────────────────────────
+   UBUNTU LOGO (Klick: Tray auf/zu)
+   ───────────────────────────────────────────── */
+
+#custom-ubuntu {
+    color: #E95420;
+    padding: 0;
+    margin: 0 20px 0 0;
+    font-size: 16px;
+}
+
+#custom-ubuntu:hover {
+    color: #ff7a45;
+}
+
+/* ─────────────────────────────────────────────
+   UBUNTU-TRAY (Klick aufs Logo klappt auf)
+   ───────────────────────────────────────────── */
+
+#custom-colorpicker,
+#custom-powersave {
+    padding: 0;
+    margin: 0 16px 0 0;
+    font-size: 16px;
+}
+
+#custom-colorpicker {
+    color: #7fd5e5;
+}
+
+#custom-colorpicker:hover {
+    color: #dedbe2;
+}
+
+#custom-powersave.off {
+    color: #625477;
+}
+
+#custom-powersave.on {
+    color: #78f1ae;
+}
+
+#custom-powersave:hover {
+    color: #dedbe2;
+}

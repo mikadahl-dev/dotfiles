@@ -1,0 +1,579 @@
+/* Waybar — Ghost Shell HUD
+   Niri · Pywal · Mockup implementation */
+
+@import "../../.cache/wal/colors-waybar.css";
+
+@define-color inhibitor-off #ff5252;
+@define-color inhibitor-on  #4dff88;
+
+/* ─────────────────────────────────────────────
+   COLORS
+   ───────────────────────────────────────────── */
+
+@define-color bg              #1A0F2E;
+@define-color surface         #1A0F2E;
+@define-color surface-hover   #0e0e0e;
+
+@define-color text            #F4F4F1;
+@define-color text-muted      #6B5B95;
+@define-color text-faint      #505050;
+
+@define-color border          #353535;
+@define-color border-soft     #1c1c1c;
+
+@define-color accent          @color1;
+@define-color accent-text     #ff5252;
+@define-color accent-soft     alpha(@color1, 0.30);
+
+
+/* ─────────────────────────────────────────────
+   GLOBAL
+   ───────────────────────────────────────────── */
+
+* {
+    font-family:
+        "JetBrains Mono",
+        "Symbols Nerd Font",
+        "Font Awesome 6 Free",
+        monospace;
+
+    font-size: 12.5px;
+    font-weight: 600;
+
+    min-height: 0;
+    border-radius: 0;
+}
+
+window#waybar {
+    color: @text;
+    background: transparent;
+    border: none;
+}
+
+.modules-left {
+    margin-left: 18px;
+}
+
+.modules-right {
+    margin-right: 12px;
+}
+
+
+/* ─────────────────────────────────────────────
+   IDLE INHIB
+
+   Vier offene Eckklammern ohne normalen Rahmen.
+   ───────────────────────────────────────────── */
+
+
+/* ─────────────────────────────────────────────
+   IDLE INHIBITOR
+   Rot = aus
+   Grün = an
+   ───────────────────────────────────────────── */
+
+#idle_inhibitor {
+    min-width: 46px;
+    min-height: 32px;
+
+    margin: 9px 6px 9px 0;
+    padding: 0;
+
+    color: @inhibitor-off;
+    background-color: transparent;
+
+
+    /* Rot, solange der Inhibitor ausgeschaltet ist */
+    background-image:
+        linear-gradient(to right, @inhibitor-off, @inhibitor-off),
+        linear-gradient(to bottom, @inhibitor-off, @inhibitor-off),
+
+        linear-gradient(to left, @inhibitor-off, @inhibitor-off),
+        linear-gradient(to bottom, @inhibitor-off, @inhibitor-off),
+
+        linear-gradient(to right, @inhibitor-off, @inhibitor-off),
+        linear-gradient(to top, @inhibitor-off, @inhibitor-off),
+
+        linear-gradient(to left, @inhibitor-off, @inhibitor-off),
+        linear-gradient(to top, @inhibitor-off, @inhibitor-off);
+
+    background-position:
+        left top,
+        left top,
+
+        right top,
+        right top,
+
+        left bottom,
+        left bottom,
+
+        right bottom,
+        right bottom;
+
+    background-size:
+        10px 1px,
+        1px 10px,
+
+        10px 1px,
+        1px 10px,
+
+        10px 1px,
+        1px 10px,
+
+        10px 1px,
+        1px 10px;
+
+    background-repeat: no-repeat;
+
+    box-shadow: 0 0 6px alpha(@inhibitor-off, 0.25);
+}
+
+
+/* Grün, sobald der Inhibitor aktiviert ist */
+
+#idle_inhibitor.activated {
+    color: @inhibitor-on;
+    border-color: @inhibitor-on;
+
+    background-image:
+        linear-gradient(to right, @inhibitor-on, @inhibitor-on),
+        linear-gradient(to bottom, @inhibitor-on, @inhibitor-on),
+
+        linear-gradient(to left, @inhibitor-on, @inhibitor-on),
+        linear-gradient(to bottom, @inhibitor-on, @inhibitor-on),
+
+        linear-gradient(to right, @inhibitor-on, @inhibitor-on),
+        linear-gradient(to top, @inhibitor-on, @inhibitor-on),
+
+        linear-gradient(to left, @inhibitor-on, @inhibitor-on),
+        linear-gradient(to top, @inhibitor-on, @inhibitor-on);
+
+    box-shadow: 0 0 8px alpha(@inhibitor-on, 0.30);
+}
+
+
+/* Hover behält die jeweilige Statusfarbe */
+
+#idle_inhibitor:hover {
+    background-color: alpha(@surface-hover, 0.75);
+}
+
+#idle_inhibitor:hover,
+#idle_inhibitor.activated {
+    color: @accent-text;
+}
+
+
+/* ─────────────────────────────────────────────
+   NIRI WORKSPACES
+
+   Ein gemeinsamer Rahmen, keine einzelnen Pills.
+   ───────────────────────────────────────────── */
+
+#workspaces {
+    min-height: 32px;
+
+    margin: 9px 8px 9px 0;
+    padding: 0 8px;
+
+    background-color: alpha(@surface, 0.96);
+    border: 1px solid @border;
+
+    /* rote Ecke oben links und unten rechts */
+    background-image:
+        linear-gradient(to right, @accent-text, @accent-text),
+        linear-gradient(to bottom, @accent-text, @accent-text),
+
+        linear-gradient(to left, @accent-text, @accent-text),
+        linear-gradient(to top, @accent-text, @accent-text);
+
+    background-position:
+        left top,
+        left top,
+
+        right bottom,
+        right bottom;
+
+    background-size:
+        9px 1px,
+        1px 9px,
+
+        9px 1px,
+        1px 9px;
+
+    background-repeat: no-repeat;
+}
+
+#workspaces button {
+    all: unset;
+
+    min-width: 19px;
+
+    margin: 0 1px;
+    padding: 0 3px;
+
+    color: @text-faint;
+    background: transparent;
+    border: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: @accent-text;
+    font-weight: 700;
+
+    background: transparent;
+    border: none;
+
+    text-shadow: 0 0 6px @accent-soft;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: @accent;
+}
+
+
+/* ─────────────────────────────────────────────
+   ACTIVE WINDOW
+
+   Absichtlich ohne Rahmen wie im Mockup.
+   ───────────────────────────────────────────── */
+
+#window {
+    margin: 0;
+    padding: 0 10px 0 4px;
+
+    color: @text-faint;
+    background: transparent;
+    border: none;
+
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#window label {
+    color: @text-faint;
+}
+
+#window.empty {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   CENTER MENU
+   ───────────────────────────────────────────── */
+
+#image.overview {
+    min-width: 46px;
+    min-height: 46px;
+
+    margin: 3px 8px 3px 12px;
+    padding: 0;
+
+    background: #0A0410;
+
+    border: 1px solid @accent-text;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px alpha(@accent-text, 0.45),
+        0 0 18px alpha(@accent-text, 0.18);
+}
+
+#custom-overview:hover {
+    color: @accent-text;
+    background-color: @surface-hover;
+    border-color: @accent-text;
+
+    box-shadow: 0 0 10px @accent-soft;
+    text-shadow: 0 0 5px @accent-soft;
+}
+
+/* ─────────────────────────────────────────────
+   SYSTEM GROUP
+
+   Erwartet eine Waybar-Gruppe namens:
+   group/laptop
+   ───────────────────────────────────────────── */
+
+#laptop {
+    min-height: 32px;
+
+    margin: 9px 8px 9px 0;
+    padding: 0 8px;
+
+    color: @text;
+    background-color: alpha(@surface, 0.96);
+    border: 1px solid @border;
+
+    /* rote Ecke oben links und unten rechts */
+    background-image:
+        linear-gradient(to right, @accent-text, @accent-text),
+        linear-gradient(to bottom, @accent-text, @accent-text),
+
+        linear-gradient(to left, @accent-text, @accent-text),
+        linear-gradient(to top, @accent-text, @accent-text);
+
+    background-position:
+        left top,
+        left top,
+
+        right bottom,
+        right bottom;
+
+    background-size:
+        9px 1px,
+        1px 9px,
+
+        9px 1px,
+        1px 9px;
+
+    background-repeat: no-repeat;
+}
+
+#laptop > widget {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Module innerhalb des gemeinsamen Systemrahmens */
+
+#laptop #network.netup,
+#laptop #network.netdown {
+    color: #7FFFB8;
+}
+
+#laptop #temperature,
+#laptop #cpu{
+    color: #FF3EC9;
+}
+#laptop #memory{
+    color: #8AF6FF;
+}
+
+#laptop #battery{
+    color: #FFD86B;
+}
+
+#laptop #disk,
+
+#laptop #pulseaudio,
+#laptop #bluetooth,
+#laptop #tray {
+    margin: 0;
+    padding: 0 8px;
+
+    color: @text;
+    background: transparent;
+    border: none;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#laptop #network:hover,
+#laptop #cpu:hover,
+#laptop #memory:hover,
+#laptop #temperature:hover,
+#laptop #disk:hover,
+#laptop #battery:hover,
+#laptop #pulseaudio:hover,
+#laptop #bluetooth:hover {
+    color: #ffffff;
+    text-shadow: 0 0 4px alpha(@text, 0.20);
+}
+
+
+/* Module-Fallbacks, falls sie nicht in group/laptop liegen */
+
+#network,
+#cpu,
+#memory,
+#temperature,
+#disk,
+#battery,
+#pulseaudio,
+#bluetooth,
+#tray {
+    background: transparent;
+    border: none;
+}
+
+#network.disconnected {
+    color: @accent-text;
+}
+
+#battery.warning {
+    color: @color3;
+}
+
+#battery.critical,
+#temperature.critical {
+    color: @accent-text;
+    text-shadow: 0 0 6px @accent-soft;
+}
+
+
+/* ─────────────────────────────────────────────
+   CLOCK
+   ───────────────────────────────────────────── */
+
+#clock {
+    min-height: 32px;
+
+    margin: 9px 0;
+    padding: 0 16px;
+
+    color: @accent-text;
+    background-color: alpha(@surface, 0.96);
+    border: 1px solid @border;
+
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 5px @accent-soft;
+
+    /* helle Eckmarkierungen */
+    background-image:
+        linear-gradient(to right, @text, @text),
+        linear-gradient(to bottom, @text, @text),
+
+        linear-gradient(to left, @text, @text),
+        linear-gradient(to bottom, @text, @text),
+
+        linear-gradient(to right, @text, @text),
+        linear-gradient(to top, @text, @text),
+
+        linear-gradient(to left, @text, @text),
+        linear-gradient(to top, @text, @text);
+
+    background-position:
+        left top,
+        left top,
+
+        right top,
+        right top,
+
+        left bottom,
+        left bottom,
+
+        right bottom,
+        right bottom;
+
+    background-size:
+        9px 1px,
+        1px 9px,
+
+        9px 1px,
+        1px 9px,
+
+        9px 1px,
+        1px 9px,
+
+        9px 1px,
+        1px 9px;
+
+    background-repeat: no-repeat;
+}
+
+#clock:hover {
+    color: #ff7070;
+    border-color: @accent-text;
+
+    box-shadow: 0 0 9px @accent-soft;
+}
+
+
+/* ─────────────────────────────────────────────
+   OPTIONAL SEPARATORS
+   ───────────────────────────────────────────── */
+
+#custom-separator {
+    min-width: 0;
+
+    margin: 0 2px;
+    padding: 0;
+
+    color: @text-faint;
+    background: transparent;
+    border: none;
+}
+
+#custom-separator.blank {
+    min-width: 3px;
+    color: transparent;
+}
+
+#custom-separator.dot-line {
+    color: #3d3d3d;
+    font-size: 10px;
+}
+
+
+/* ─────────────────────────────────────────────
+   TRAY MENU
+   ───────────────────────────────────────────── */
+
+#tray menu {
+    padding: 5px;
+
+    color: @text;
+    background-color: @surface;
+
+    border: 1px solid @border;
+    border-radius: 0;
+}
+
+#tray menu menuitem {
+    padding: 5px 8px;
+}
+
+#tray menu menuitem:hover {
+    color: @accent-text;
+    background-color: alpha(@accent, 0.16);
+}
+
+
+/* ─────────────────────────────────────────────
+   TOOLTIPS
+   ───────────────────────────────────────────── */
+
+tooltip {
+    padding: 7px 10px;
+
+    color: @text;
+    background-color: @surface;
+
+    border: 1px solid @border;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: @text;
+
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+}

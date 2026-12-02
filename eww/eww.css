@@ -1,0 +1,334 @@
+/* Systemzentrale — ein Panel, gut lesbar.
+   Vorherige Version: backup-overhaul-20261108-143023/eww.css */
+
+* {
+  all: unset;
+  font-family: "FantasqueSansM Nerd Font Mono", "IBM Plex Mono", monospace;
+}
+
+/* Die Vollbild-Ebene selbst bleibt komplett transparent. */
+window,
+window.background,
+window > box,
+.stage {
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────── */
+
+.panel {
+  min-width: 940px;
+  padding: 26px 28px 24px;
+  background-color: rgba(10, 12, 16, 0.94);
+  border: 1px solid rgba(235, 240, 245, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.panel-head {
+  padding: 0 4px 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(235, 240, 245, 0.12);
+}
+
+.head-title {
+  color: #f4f6f8;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+}
+
+.head-clock {
+  color: #f4f6f8;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.head-sub {
+  color: rgba(225, 230, 236, 0.70);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ── Raster & Karten ───────────────────────────────────────────── */
+
+.grid {
+  margin-bottom: 14px;
+}
+
+.col {
+  margin: 0 7px;
+}
+
+.card {
+  padding: 18px 20px 20px;
+  margin-bottom: 14px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(235, 240, 245, 0.09);
+  border-radius: 10px;
+}
+
+.card-title {
+  color: #6bd6e6;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.20em;
+  margin-bottom: 12px;
+}
+
+/* Messwerte */
+
+.meter,
+.slider {
+  margin-top: 10px;
+}
+
+.meter-name {
+  color: rgba(232, 236, 241, 0.82);
+  font-size: 15px;
+}
+
+.meter-value {
+  color: #f4f6f8;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.bar {
+  margin-top: 7px;
+}
+
+.bar trough {
+  min-height: 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.bar trough progress {
+  min-height: 6px;
+  border-radius: 6px;
+  background-color: #6bd6e6;
+}
+
+.bar-hot trough progress {
+  background-color: #f0a58f;
+}
+
+/* Schieberegler */
+
+scale {
+  margin-top: 10px;
+}
+
+scale trough {
+  min-height: 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+scale trough highlight {
+  min-height: 6px;
+  border-radius: 6px;
+  background-color: #6bd6e6;
+}
+
+scale slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: -5px 0;
+  border-radius: 16px;
+  background-color: #f4f6f8;
+  box-shadow: 0 0 0 4px rgba(107, 214, 230, 0.18);
+}
+
+/* Netzwerk */
+
+.net-line {
+  margin-top: 4px;
+}
+
+.led {
+  min-width: 9px;
+  min-height: 9px;
+  margin-right: 10px;
+  border-radius: 9px;
+  background-color: #61e294;
+  box-shadow: 0 0 8px rgba(97, 226, 148, 0.70);
+}
+
+.led-off {
+  background-color: #f0a58f;
+  box-shadow: 0 0 8px rgba(240, 165, 143, 0.60);
+}
+
+.net-name {
+  color: #f4f6f8;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.net-speed {
+  color: rgba(225, 230, 236, 0.72);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.toggle-row {
+  margin-top: 14px;
+}
+
+.toggle {
+  margin: 0 4px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(235, 240, 245, 0.12);
+}
+
+.toggle:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.toggle-on {
+  background-color: rgba(107, 214, 230, 0.16);
+  border-color: rgba(107, 214, 230, 0.65);
+}
+
+.toggle-on:hover {
+  background-color: rgba(107, 214, 230, 0.24);
+}
+
+.toggle-name {
+  color: rgba(232, 236, 241, 0.85);
+  font-size: 13px;
+}
+
+.toggle-state {
+  color: rgba(225, 230, 236, 0.55);
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+.toggle-on .toggle-state {
+  color: #6bd6e6;
+}
+
+/* Wetter */
+
+.weather-temp {
+  color: #f4f6f8;
+  font-size: 34px;
+  font-weight: bold;
+  margin-right: 18px;
+}
+
+.weather-cond {
+  color: rgba(232, 236, 241, 0.88);
+  font-size: 15px;
+}
+
+.weather-loc {
+  color: rgba(225, 230, 236, 0.62);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+/* ── Energie ───────────────────────────────────────────────────── */
+
+.power-card {
+  margin: 0 7px;
+}
+
+.power-btn {
+  margin: 0 5px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(235, 240, 245, 0.14);
+}
+
+.power-btn:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.power-key {
+  min-width: 34px;
+  min-height: 34px;
+  margin-right: 14px;
+  border-radius: 8px;
+  color: #f4f6f8;
+  font-size: 20px;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(235, 240, 245, 0.22);
+}
+
+.power-text {
+  color: #f4f6f8;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.power-sub {
+  color: rgba(225, 230, 236, 0.58);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.power-btn.danger-soft .power-key {
+  border-color: rgba(240, 165, 143, 0.45);
+}
+
+.power-btn.danger .power-key {
+  color: #ffc0b2;
+  border-color: rgba(240, 165, 143, 0.70);
+}
+
+/* Angewählt: wartet auf Bestätigung */
+.power-btn.armed {
+  background-color: rgba(107, 214, 230, 0.18);
+  border-color: #6bd6e6;
+}
+
+.power-btn.armed .power-key {
+  color: #0a0c10;
+  background-color: #6bd6e6;
+  border-color: #6bd6e6;
+}
+
+.power-btn.armed .power-sub {
+  color: #6bd6e6;
+}
+
+.power-btn.danger-soft.armed,
+.power-btn.danger.armed {
+  background-color: rgba(240, 120, 100, 0.20);
+  border-color: #f08a74;
+}
+
+.power-btn.danger-soft.armed .power-key,
+.power-btn.danger.armed .power-key {
+  color: #0a0c10;
+  background-color: #f08a74;
+  border-color: #f08a74;
+}
+
+.power-btn.danger-soft.armed .power-sub,
+.power-btn.danger.armed .power-sub {
+  color: #ffb3a1;
+}
+
+.power-hint {
+  margin-top: 16px;
+  color: rgba(225, 230, 236, 0.62);
+  font-size: 13px;
+}
+
+.power-hint.armed {
+  color: #f4f6f8;
+  font-weight: bold;
+}

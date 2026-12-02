@@ -1,0 +1,231 @@
+;; HUD layout: a floating center cluster with four directional rails.
+
+(defwidget rail-v-top []
+  (box :class "rail rail-v" :orientation "v" :vexpand true :halign "center" :space-evenly false
+    (box :class "rail-v-segment rail-dim" :vexpand true)
+    (box :class "rail-v-segment rail-mid" :vexpand true)
+    (box :class "rail-v-segment rail-strong" :vexpand true)))
+
+(defwidget rail-v-bottom []
+  (box :class "rail rail-v" :orientation "v" :vexpand true :halign "center" :space-evenly false
+    (box :class "rail-v-segment rail-strong" :vexpand true)
+    (box :class "rail-v-segment rail-mid" :vexpand true)
+    (box :class "rail-v-segment rail-dim" :vexpand true)))
+
+(defwidget rail-h-left []
+  (box :class "rail rail-h" :orientation "h" :hexpand true :valign "center" :space-evenly false
+    (box :class "rail-h-segment rail-dim" :hexpand true)
+    (box :class "rail-h-segment rail-mid" :hexpand true)
+    (box :class "rail-h-segment rail-strong" :hexpand true)))
+
+(defwidget rail-h-right []
+  (box :class "rail rail-h" :orientation "h" :hexpand true :valign "center" :space-evenly false
+    (box :class "rail-h-segment rail-strong" :hexpand true)
+    (box :class "rail-h-segment rail-mid" :hexpand true)
+    (box :class "rail-h-segment rail-dim" :hexpand true)))
+
+(defwidget compass []
+  (box :class "compass" :orientation "v" :space-evenly false
+    (label :class "compass-row" :text "  □  ")
+    (label :class "compass-row compass-row-center" :text "□ ■ □")
+    (label :class "compass-row" :text "  □  ")))
+
+(defwidget menu-stage []
+  (eventbox
+    :onscroll "${EWW_CONFIG_DIR}/scripts/navigate.sh {} ${EWW_EXECUTABLE}"
+    :class "stage"
+    (box :class "hud-root" :orientation "v" :space-evenly false
+
+      (box :class "hud-topbar" :orientation "h" :space-evenly false
+        (box :class "brand" :orientation "v" :space-evenly false :hexpand true :halign "start"
+          (label :class "brand-title" :text "M E N U" :halign "start")
+          (label :class "brand-subtitle" :text "CONTROL CENTER  ·  ${clock_str}" :halign "start"))
+
+        (box :class "hud-top-actions" :orientation "h" :space-evenly false :hexpand true :halign "end"
+          (button
+            :class "close-btn-hud"
+            :onclick "${EWW_CMD} update zone=center; ${EWW_CMD} close control-center"
+            "×")
+          (compass)))
+
+      (box :class "top-axis" :orientation "v" :vexpand false :space-evenly false
+        (button :class "direction direction-top" :halign "center" :onclick "${EWW_CMD} update zone=up" "↑  POWER")
+        (rail-v-top))
+
+      (centerbox :class "middle-axis" :orientation "h" :hexpand true
+        (box :class "side-axis side-axis-left" :orientation "h" :hexpand true :space-evenly false
+          (button :class "direction direction-side" :onclick "${EWW_CMD} update zone=left"
+            (box :orientation "v" :space-evenly false
+              (label :class "direction-arrow" :text "←")
+              (label :class "direction-name" :text "FILES")))
+          (rail-h-left))
+
+        (box :class "zone-frame" :orientation "v" :space-evenly false
+          (zone-center)
+          (zone-power)
+          (zone-network)
+          (zone-files)
+          (zone-audio))
+
+        (box :class "side-axis side-axis-right" :orientation "h" :hexpand true :space-evenly false
+          (rail-h-right)
+          (button :class "direction direction-side" :onclick "${EWW_CMD} update zone=right"
+            (box :orientation "v" :space-evenly false
+              (label :class "direction-arrow" :text "→")
+              (label :class "direction-name" :text "AUDIO")))))
+
+      (box :class "bottom-axis" :orientation "v" :vexpand true :space-evenly false
+        (rail-v-bottom)
+        (button :class "direction direction-bottom" :halign "center" :onclick "${EWW_CMD} update zone=down" "↓  NETWORK"))
+
+      (box :class "hud-footer" :orientation "h" :space-evenly false
+        (label :class "footer-hint" :text "SCROLL ↑ ↓  ·  CLICK A DIRECTION  ·  MOD+P TO CLOSE" :hexpand true :halign "start")
+        (button :class "center-btn" :onclick "${EWW_CMD} update zone=center" "●  CENTER")))))
+
+(defwidget overview-tag [text ?accent]
+  (box :class "overview-tag" :orientation "h" :space-evenly false
+    (box :class "overview-dot ${accent ?: ''}")
+    (label :class "overview-tag-text" :text text :halign "start")))
+
+(defwidget zone-center []
+  (box
+    :class "zone zone-center"
+    :visible {zone == "center"}
+    :orientation "v"
+    :halign "center"
+    :valign "center"
+    :space-evenly false
+
+    (box :class "overview-wrap" :halign "center" :valign "center"
+      (overlay
+        (box :class "overview-frame" :orientation "h" :space-evenly false
+
+          (box :class "overview-left" :orientation "v" :space-evenly false
+            (box :class "overview-panel overview-connection" :orientation "v" :hexpand true :space-evenly false
+              (overview-tag :text "CONNECTION" :accent "accent-blue")
+              (label :class "overview-primary connection-primary" :text connection_str :halign "start" :limit-width 34 :truncate true :show-truncated true)
+              (label :class "overview-secondary connection-secondary" :text net_speed :halign "start" :limit-width 34 :truncate true :show-truncated true))
+
+            (box :class "overview-bottom-row" :orientation "h" :hexpand true :vexpand true :space-evenly false
+              (box :class "overview-panel overview-temp" :orientation "v" :hexpand true :vexpand true :space-evenly false
+                (overview-tag :text "TEMP")
+                (box :vexpand true)
+                (label
+                  :class "overview-primary temp-primary"
+                  :text {temp_str == "n/a" ? "n/a" : "${temp_str}°C · CPU"}
+                  :halign "start"))
+
+              (box :class "overview-panel overview-uptime" :orientation "v" :vexpand true :space-evenly false
+                (overview-tag :text "UPTIME")
+                (box :vexpand true)
+                (label :class "overview-secondary uptime-value" :text uptime_str :halign "start"))))
+
+          (box :class "overview-panel overview-weather" :orientation "v" :vexpand true :space-evenly false
+            (overview-tag :text "WEATHER")
+            (box :vexpand true)
+            (label :class "overview-weather-temp" :text weather_temp :halign "start")
+            (label :class "overview-weather-condition" :text weather_condition :halign "start")))
+
+        ;; The global navigation axes continue through the card, like a HUD reticle.
+        (box :class "overview-cross-v" :halign "center" :valign "fill")
+        (box :class "overview-cross-h" :halign "fill" :valign "center")
+
+        (label :class "overview-corner" :text "┌" :halign "start" :valign "start")
+        (label :class "overview-corner" :text "┐" :halign "end" :valign "start")
+        (label :class "overview-corner" :text "└" :halign "start" :valign "end")
+        (label :class "overview-corner" :text "┘" :halign "end" :valign "end")))))
+
+(defwidget action-button [symbol text command ?danger]
+  (button :class "action-card ${danger ?: ''}" :onclick command
+    (box :orientation "v" :space-evenly false
+      (label :class "action-symbol" :text symbol)
+      (label :class "action-text" :text text))))
+
+(defwidget zone-power []
+  (box
+    :class "zone zone-power"
+    :visible {zone == "up"}
+    :orientation "v"
+    :halign "center"
+    :valign "center"
+    :space-evenly false
+    (label :class "zone-title" :text "SYSTEM  —  POWER")
+    (box :class "action-row" :orientation "h" :space-evenly false
+      (action-button :symbol "□" :text "LOCK" :command "${EWW_CMD} close control-center; loginctl lock-session")
+      (action-button :symbol "□" :text "SLEEP" :command "${EWW_CMD} close control-center; systemctl suspend")
+      (action-button :symbol "□" :text "RESTART" :command "systemctl reboot" :danger "danger-soft")
+      (action-button :symbol "■" :text "SHUTDOWN" :command "systemctl poweroff" :danger "danger"))))
+
+(defwidget zone-network []
+  (box
+    :class "zone zone-network"
+    :visible {zone == "down"}
+    :orientation "v"
+    :halign "center"
+    :valign "center"
+    :space-evenly false
+    (label :class "zone-title" :text "CONNECTIVITY  —  NETWORK")
+    (box :class "module-row" :orientation "h" :space-evenly false
+      (box :class "module-card" :orientation "v" :space-evenly false
+        (label :class "module-label" :text "WI-FI" :halign "start")
+        (label :class "module-value" :text wifi_ssid :halign "start")
+        (checkbox
+          :class "hud-check"
+          :checked {wifi_on == "enabled"}
+          :onchecked "nmcli radio wifi on"
+          :onunchecked "nmcli radio wifi off"))
+      (box :class "module-card" :orientation "v" :space-evenly false
+        (label :class "module-label" :text "BLUETOOTH" :halign "start")
+        (label :class "module-value" :text {bt_on == "on" ? "Powered" : "Disabled"} :halign "start")
+        (checkbox
+          :class "hud-check"
+          :checked {bt_on == "on"}
+          :onchecked "bluetoothctl power on"
+          :onunchecked "bluetoothctl power off"))
+      (box :class "module-card module-card-wide" :orientation "v" :space-evenly false
+        (label :class "module-label" :text "ACTIVE LINK" :halign "start")
+        (label :class "module-value" :text connection_str :halign "start")
+        (label :class "module-meta" :text net_speed :halign "start")))))
+
+(defwidget zone-files []
+  (box
+    :class "zone zone-files"
+    :visible {zone == "left"}
+    :orientation "v"
+    :halign "center"
+    :valign "center"
+    :space-evenly false
+    (label :class "zone-title" :text "SHARE  —  FILES & NOTIFICATIONS")
+    (box :class "module-row" :orientation "h" :space-evenly false
+      (box :class "module-card module-card-wide" :orientation "v" :space-evenly false
+        (label :class "module-label" :text "QUICKSHARE" :halign "start")
+        (label :class "module-value" :text "File transfer" :halign "start")
+        (label :class "module-meta" :text "Drop target can be wired in next" :halign "start"))
+      (box :class "module-card module-card-wide" :orientation "v" :space-evenly false
+        (label :class "module-label" :text "NOTIFICATIONS" :halign "start")
+        (label :class "module-value" :text "History · DND" :halign "start")
+        (checkbox
+          :class "hud-check"
+          :onchecked "${EWW_CONFIG_DIR}/scripts/data.sh dnd true"
+          :onunchecked "${EWW_CONFIG_DIR}/scripts/data.sh dnd false")))))
+
+(defwidget zone-audio []
+  (box
+    :class "zone zone-audio"
+    :visible {zone == "right"}
+    :orientation "v"
+    :halign "center"
+    :valign "center"
+    :space-evenly false
+    (label :class "zone-title" :text "OUTPUT  —  AUDIO & DISPLAY")
+    (box :class "slider-stack" :orientation "v" :space-evenly false
+      (box :class "slider-card" :orientation "v" :space-evenly false
+        (box :orientation "h" :space-evenly false
+          (label :class "module-label" :text "VOLUME" :hexpand true :halign "start")
+          (label :class "slider-value" :text "${volume}%"))
+        (scale :value volume :min 0 :max 100 :draw-value false :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"))
+      (box :class "slider-card" :orientation "v" :space-evenly false
+        (box :orientation "h" :space-evenly false
+          (label :class "module-label" :text "BRIGHTNESS" :hexpand true :halign "start")
+          (label :class "slider-value" :text "${brightness}%"))
+        (scale :value brightness :min 0 :max 100 :draw-value false :onchange "brightnessctl set {}%")))))

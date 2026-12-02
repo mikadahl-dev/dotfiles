@@ -1,0 +1,122 @@
+;; Full-screen centered control center for Niri.
+;; Required tools: eww, nmcli, bluetoothctl, brightnessctl, wpctl, curl, sensors
+
+(defpoll uptime_str
+  :interval "60s"
+  :initial "--d --h --m"
+  "awk '{s=int($1); d=int(s/86400); h=int((s%86400)/3600); m=int((s%3600)/60); if (d>0) printf \"%dd %02dh %02dm\\n\", d,h,m; else printf \"%02dh %02dm\\n\",h,m}' /proc/uptime")
+
+(defpoll temp_str
+  :interval "5s"
+  :initial "--"
+  "$HOME/.config/eww/scripts/hud.sh temp")
+
+(defpoll cpu_usage
+  :interval "2s"
+  :initial "0"
+  "$HOME/.config/eww/scripts/data.sh cpu")
+
+(defpoll ram_percent
+  :interval "3s"
+  :initial "0"
+  "$HOME/.config/eww/scripts/data.sh ram-percent")
+
+(defpoll ram_text
+  :interval "3s"
+  :initial "--G/--G"
+  "$HOME/.config/eww/scripts/data.sh ram-text")
+
+(defpoll disk_percent
+  :interval "30s"
+  :initial "0"
+  "$HOME/.config/eww/scripts/data.sh disk-percent")
+
+(defpoll disk_text
+  :interval "30s"
+  :initial "--G/--G"
+  "$HOME/.config/eww/scripts/data.sh disk-text")
+
+(defpoll wifi_ssid
+  :interval "10s"
+  :initial "--"
+  "LC_ALL=C nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: '$1 == \"yes\" {print $2; found=1; exit} END {if (!found) print \"offline\"}'")
+
+(defpoll connection_str
+  :interval "10s"
+  :initial "checking"
+  "LC_ALL=C nmcli -t -f TYPE,STATE,CONNECTION device status 2>/dev/null | awk -F: '$2 == \"connected\" {type=$1; name=$3; if (type == \"ethernet\") type=\"Ethernet\"; else if (type == \"wifi\") type=\"Wi-Fi\"; print type \" · \" name; found=1; exit} END {if (!found) print \"Offline\"}'")
+
+(defpoll net_speed
+  :interval "3s"
+  :initial "↓ 0 KiB/s  ↑ 0 KiB/s"
+  "$HOME/.config/eww/scripts/data.sh netspeed")
+
+(defpoll wifi_on
+  :interval "10s"
+  :initial "disabled"
+  "LC_ALL=C nmcli radio wifi 2>/dev/null || echo disabled")
+
+(defpoll bt_on
+  :interval "10s"
+  :initial "off"
+  "bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off")
+
+(defpoll volume
+  :interval "2s"
+  :initial "0"
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2 * 100)}' || echo 0")
+
+(defpoll brightness
+  :interval "2s"
+  :initial "0"
+  "brightnessctl -m 2>/dev/null | awk -F, '{gsub(/%/, \"\", $4); print $4}' || echo 0")
+
+(defpoll weather_temp
+  :interval "600s"
+  :initial "--°C"
+  "curl -fsS --max-time 4 'https://wttr.in/?format=%t' 2>/dev/null | sed 's/^+//' || echo --°C")
+
+(defpoll weather_condition
+  :interval "600s"
+  :initial "loading"
+  "curl -fsS --max-time 4 'https://wttr.in/?format=%C' 2>/dev/null || echo n/a")
+
+(defpoll weather_location
+  :interval "600s"
+  :initial "Berlin, DE"
+  "curl -fsS --max-time 4 'https://wttr.in/?format=%l' 2>/dev/null || echo 'Berlin, DE'")
+
+;; Uhrzeit/Datum im Kopf des Panels
+(defpoll clock_str
+  :interval "5s"
+  :initial "--:--"
+  "date +%H:%M")
+
+(defpoll date_str
+  :interval "60s"
+  :initial ""
+  "$HOME/.config/eww/scripts/hud.sh date")
+
+(defpoll dnd_on
+  :interval "5s"
+  :initial "false"
+  "swaync-client -D 2>/dev/null || echo false")
+
+;; Angewählte Energie-Aktion: "" | lock | suspend | reboot | poweroff
+(defvar power_sel "")
+
+(include "./menu.yuck")
+
+(defwindow control-center
+  :monitor 0
+  :namespace "eww-control-center"
+  :geometry (geometry
+    :x "0%"
+    :y "0%"
+    :width "100%"
+    :height "100%"
+    :anchor "center")
+  :stacking "overlay"
+  :focusable "none"
+  :exclusive false
+  (menu-stage))

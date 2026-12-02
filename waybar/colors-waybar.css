@@ -1,0 +1,22 @@
+/* Wallust-Template → wird von wallust nach ~/.config/waybar/colors-waybar.css gerendert.
+   Nur die Farb-Tokens leben hier; das eigentliche Theme importiert diese Datei.
+   Mapping der Nocturne-Tokens auf Wallust-Farben:
+     bg          → background
+     surface     → background leicht aufgehellt
+     surface-alt → background minimal aufgehellt
+     text        → foreground
+     accent      → color4 (bei Bedarf auf color1–6 ändern)
+     accent-soft → accent stark abgedunkelt (Tint-Fill)
+     accent-text → accent aufgehellt (lesbar auf dunklem Grund)
+     border      → color8 (helles Schwarz / gedimmt)                     */
+
+@define-color bg           {{background}};
+@define-color surface      {{background | lighten(0.06)}};
+@define-color surface-alt  {{background | lighten(0.03)}};
+@define-color text         {{foreground}};
+@define-color text-muted   {{foreground | darken(0.12)}};
+@define-color accent       {{color4}};
+@define-color accent-soft  {{color4 | darken(0.35)}};
+@define-color accent-text  {{color4 | lighten(0.25)}};
+@define-color border       {{color8}};
+@define-color divider      alpha({{foreground}}, 0.16);
